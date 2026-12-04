@@ -1,0 +1,28 @@
+# Changelog
+
+## v1.2.1 - 04.12.2026
+
+[FIX] Retry stalled WiFi connections every 30 seconds alongside the SDK's automatic reconnect, without enabling runtime flash persistence
+[FIX] Reconnect to MQTT and restore topic subscriptions after network or broker outages
+[FIX] Continue starting the display when the configured MQTT broker is unavailable
+
+## v1.2.0 - 03.08.2026
+
+[FEATURE] Support for AWTRIX NG's HTTP API (`/api/v1/display/screen`), with automatic fallback and detection alongside the AWTRIX 3 API
+
+## v1.1.0 - 18.04.2025
+
+[FEATURE] MQTT broker support
+[FEATURE] Change settings via MQTT
+[FEATURE] HTTP Basic Auth configuration to access secured AWTRIX hosts
+[FEATURE] Toggle display via MQTT
+[FEATURE] Reboot AWTRIX STREAM via MQTT
+[FEATURE] Erase all settings via MQTT to start over
+[FIX] Several layout/screen optimisations and new dialogs
+[FIX] Reduce Overhead on HTTP calls for better performance
+[FIX] Removed FPS counter on Serial connection for better performance
+[CHORE] Name change to a more fancy "AWTRIX STREAM". Yeah!
+
+## v1.0.0 - 06.04.2025
+
+Initial release 

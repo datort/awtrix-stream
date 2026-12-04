@@ -1,0 +1,29 @@
+
+Run the host reconnect tests from the project directory:
+
+    sh test/native/run.sh
+
+Requires a C++17 compiler (c++ or the compiler selected by CXX). The tests compile
+the actual WiFiManagerWrapper.cpp and MqttHandler.cpp with fake hardware,
+transport, display and configuration dependencies. No board or broker is needed.
+The JSON handlers are compiled but JSON parsing is not covered by these tests.
+
+Coverage: recovery after sustained WiFi loss; retry spacing; successful recovery;
+disabled WiFi/AP mode; settings erasure; failed initial setup; MQTT disabled;
+broker unavailable at startup; lost MQTT sessions and restored subscriptions;
+WiFi outage socket cleanup; credentials/client ID reuse; millis() rollover.
+
+Also build the firmware with PlatformIO:
+
+    pio run -e d1_mini_lite
+
+Hardware smoke test (not simulated by the host tests):
+1. Connect the device to WiFi and AWTRIX; optionally configure MQTT.
+2. Switch off the access point for at least 60 seconds, then switch it back on.
+   Check that AWTRIX frames resume without resetting the device. With MQTT enabled,
+   verify that a display on/off command works again after recovery.
+3. Stop and restart only the MQTT broker; confirm display updates continue and
+   commands work again after the broker returns.
+4. Boot with a configured but unavailable MQTT broker; the display should start
+   and MQTT should recover when the broker becomes available.
+5. Erase settings via MQTT and verify that reboot returns to the setup portal.
